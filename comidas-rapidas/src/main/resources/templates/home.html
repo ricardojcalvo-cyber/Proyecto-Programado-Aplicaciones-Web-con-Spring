@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Comidas Rápidas</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:auto;padding:1rem}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}h1,h2{color:#b33}.low{background:#fdd}form{display:inline}input,select,button{padding:.3rem}</style></head><body>
+<h1>Comidas Rápidas</h1>
+<p><b th:text="${user.username}"></b> (<span th:text="${user.type}"></span>)</p>
+<form th:action="@{/logout}" method="post"><button>Salir</button></form>
+<p th:if="${error}" th:text="${error}" class="low"></p>
+<h2>Tareas</h2>
+<table><tr><th>Tarea</th><th>Asignada a</th><th>Estado</th><th></th></tr>
+<tr th:each="t : ${tasks}"><td th:text="${t.description}"></td><td th:text="${names[t.userId]}"></td><td th:text="${t.status}"></td>
+<td><form th:if="${t.status.name() != 'DONE'}" th:action="@{/tasks/advance}" method="post">
+<input type="hidden" name="taskId" th:value="${t.id}"><button>Avanzar</button></form></td></tr></table>
+<form th:if="${admin}" th:action="@{/admin/tasks}" method="post"><h3>Asignar tarea</h3>
+<select name="username"><option th:each="u : ${users}" th:text="${u.username}"></option></select>
+<input name="description" placeholder="Descripción" maxlength="200" required><button>Asignar</button></form>
+<h2>Suministros</h2><p>En rojo: en el mínimo o por debajo.</p>
+<table><tr><th>Insumo</th><th>Existencia</th><th>Platillos</th><th>Movimiento</th></tr>
+<tr th:each="s : ${supplies}" th:classappend="${s.low()} ? 'low'"><td th:text="${s.name}"></td>
+<td th:text="${s.stock + ' ' + s.unit}"></td><td th:text="${s.usedIn}"></td>
+<td><form th:action="@{/supplies/move}" method="post"><input type="hidden" name="id" th:value="${s.id}">
+<input type="number" step="0.01" name="amount" placeholder="-2 usa" required><button>Aplicar</button></form></td></tr></table>
+<form th:if="${admin}" th:action="@{/admin/supplies}" method="post"><h3>Nuevo insumo</h3>
+<input name="name" placeholder="Nombre" maxlength="80" required><input name="unit" placeholder="Unidad" maxlength="20" required>
+<input type="number" step="0.01" min="0" name="stock" placeholder="Existencia" required>
+<input type="number" step="0.01" min="0" name="minStock" placeholder="Mínimo" required>
+<input name="usedIn" placeholder="Platillos" maxlength="150" required><button>Guardar</button></form>
+</body></html>

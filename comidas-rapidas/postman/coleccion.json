@@ -1,0 +1,80 @@
+{
+ "info": {
+  "name": "Comidas Rapidas",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Listar tareas",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/tasks"
+   }
+  },
+  {
+   "name": "Crear tarea",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"empleado\", \"description\": \"Limpiar la plancha\"}"
+    }
+   }
+  },
+  {
+   "name": "Avanzar tarea 1",
+   "request": {
+    "method": "PATCH",
+    "url": "http://localhost:8080/api/tasks/1/advance"
+   }
+  },
+  {
+   "name": "Listar insumos",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/supplies"
+   }
+  },
+  {
+   "name": "Crear insumo",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/supplies",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Queso\", \"unit\": \"kg\", \"stock\": 8, \"minStock\": 2, \"usedIn\": \"Hamburguesas, enchiladas\"}"
+    }
+   }
+  },
+  {
+   "name": "Usar 2 del insumo 1",
+   "request": {
+    "method": "PATCH",
+    "url": "http://localhost:8080/api/supplies/1/stock",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"amount\": -2}"
+    }
+   }
+  }
+ ]
+}

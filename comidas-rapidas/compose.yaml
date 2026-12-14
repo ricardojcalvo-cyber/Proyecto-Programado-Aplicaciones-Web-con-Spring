@@ -1,0 +1,8 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-comidas
+    environment: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: comidasdb, MYSQL_USER: comidas, MYSQL_PASSWORD: secret}
+    ports: ["3307:3306"]
+    volumes: [datos:/var/lib/mysql]
+volumes: {datos: {}}
